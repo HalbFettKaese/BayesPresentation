@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>bayes</title>
+  </head>
+  <body>
+<div class="reveal">
+  <div class="slides">
+    <section>
+      <h1>Satz von Bayes</h1>
+      Wie man seinen Glauben an neue Evidenz anpasst
+    </section>
+    <section>
+      <h2>Krebsvorsorge</h2>
+          <table class="fragment fade-in" style="width: 700px;" data-fragment-index="1">
+            <thead>
+              <tr>
+                <th></th>
+                <th>Krebs</th>
+                <th>Kein Krebs</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th class="fragment highlight-current-red" data-fragment-index="4">Test positiv</td>
+                <td class="fragment highlight-current-red" data-fragment-index="4">9</td>
+                <td class="fragment highlight-current-red" data-fragment-index="4">89</td>
+              </tr>
+              <tr>
+                <th>Test negativ</td>
+                <td>1</td>
+                <td>901</td>
+              </tr>
+              <tr class="fragment" data-fragment-index="2">
+                <th class="fragment highlight-current-red" data-fragment-index="3">Gesamt</th>
+                <td class="fragment highlight-current-red" data-fragment-index="3">10</td>
+                <td class="fragment highlight-current-red" data-fragment-index="3">990</td>
+              </tr>
+            </tbody>
+          </table>
+          <p class="fragment highlight-start" data-fragment-index="3">\begin{aligned}p(\text{Krebs})=\frac{10}{1000}=1\%\end{aligned}</p>
+          <p class="fragment highlight-start" data-fragment-index="4">\begin{aligned}p(\text{Krebs}|\text{Test positiv})=\frac{9}{9+89}\approx 9\%\end{aligned}</p>
+          <div class="fragment"></div>
+    </section>
+    <section>
+      <h2>Satz von Bayes</h2>
+      \begin{aligned}p(X|E)=\frac{p(E|X)}{p(E)}p(X)\end{aligned}
+      <p class="fragment">z.B. <span>$X=$ "Ich habe Krebs",<br>$E=$ "Der Test war positiv"</span></p>
+      <p class="fragment"><strong>Kurzer Beweis:</strong>$$p(X|E)p(E)=p(X \text{ und } E)=p(E|X)p(X)\\$$</p>
+    </section>
+    <section>
+      <h2>Den Glauben anpassen</h2>
+      <ul>
+        <li class="fragment">$C=$ "Colgate ist gut/empfehlenswert"</li>
+        <li class="fragment">$Z=$ "Ein gegebener Zahnarzt empfiehlt Colgate"</li>
+        <li class="fragment">
+          Wir haben ein gewisses Vertrauen für Zahnärzte:
+          \begin{aligned}
+            p(Z|C)&=90\%\\
+            p(\neg Z|\neg C)&=99\%\\
+          \end{aligned}
+        </li>
+        <li class="fragment">
+          Wir haben eine A-priori Meinung über Colgate:
+          $$p(C)=50\%$$
+        </li>
+      </ul>
+    </section>
+    <section>
+      <h2>Den Glauben anpassen</h2>
+      <div style="text-align: left;">
+        <div>
+          $p(C|Z)=\frac{p(Z|C)}{p(Z)}p(C)$
+        </div>
+        <div class="fragment" style="margin-top:5px;">
+          $=\frac{p(Z|C)}{p(Z\text{ und }C) + p(Z\text{ und }\neg C)}p(C)$
+        </div>
+        <div class="fragment" style="margin-top:5px;">
+          $=\frac{p(Z|C)}{p(Z | C)p(C) + p(Z | \neg C)p(\neg C)}p(C) $
+        </div>
+        <div class="fragment" style="margin-top:5px;">
+          $=\frac{p(Z|C)}{p(Z | C)p(C) + (1-p(\neg Z | \neg C))(1-p(C))}p(C) $
+        </div>
+        <div class="fragment" style="margin-top:5px;">
+          $=\frac{0.9}{0.9\cdot 0.5 + 0.01\cdot 0.5}\cdot 0.5 \approx 0.99$
+        </div>
+      </div>
+    </section>
+    <section>
+      <h2>Mehrere Evidenzen abwägen</h2>
+      "9 von 10 Zahnärzte empfehlen Colgate"
+      <ul>
+        <li class="fragment">
+          $p(C|Z_1)$ als A-priori relativ zu $p(C|Z_1\text{ und }Z_2)$ benutzen
+        </li>
+        <li class="fragment">
+          Gleiche Formel wie auf letzter Folie erklärt
+        </li>
+        <li class="fragment">
+          Letztes Mal war A-priori $p(C)=0.5$, dieses Mal ist A-priori $p(C|Z_1)=0.99$
+        </li>
+      </ul>
+      <div class="fragment">
+        $$
+        p(C|Z_1\text{ und }Z_2) = \frac{0.9}{0.9\cdot 0.99 + 0.01\cdot 0.01}\cdot 0.99 \approx 0.9999
+        $$
+      </div>
+    </section>
+    <section>
+      <h2>Interaktive Demo</h2>
+      <button id="positive_recommend">Positive Empfehlung</button> <button id="negative_recommend">Negative Empfehlung</button>
+      <table>
+        <tr>
+          <td>
+            <label>$p(E|X)$</label>
+          </td>
+          <td>
+            <input type="range" id="pos_range" min="0" max="1" step="0.001"/>
+          </td>
+          <td>
+            <input type="text" id="pos_text"/>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <label>$p(E|\neg X)$</label>
+          </td>
+          <td>
+            <input type="range" id="neg_range" min="0" max="1" step="0.001"/>
+          </td>
+          <td>
+            <input type="text" id="neg_text"/>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <label>$p(X | ...)$</label>
+          </td>
+          <td>
+            <input type="range" id="result_range" min="0" max="1" step="0.001"/>
+          </td>
+          <td>
+            <input type="text" id="result_text"/>
+          </td>
+        </tr>
+      </table>
+    </section>
+  </div>
+</div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

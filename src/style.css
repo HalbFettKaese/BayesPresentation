@@ -1,0 +1,39 @@
+.fragment.highlight-start {
+  visibility: hidden;
+}
+
+.fragment.highlight-start.visible {
+  visibility: visible;
+}
+
+.fragment.highlight-start.current-fragment {
+  color: #ff2c2d;
+}
+
+.fragment.hidden {
+  display: none;
+}
+
+.fragment.hidden.visible {
+  display: block;
+}
+
+button {
+  font-size: large;
+  color: #eee;
+  background-color: #171717;
+  border-color: #eee;
+  border-radius: 5px;
+  border-width: 1px;
+  padding: 8px;
+  margin: 10px;
+  min-width: 200px;
+}
+
+button:hover {
+  background-color: #222;
+}
+
+button:active {
+  background-color: #131313;
+}
